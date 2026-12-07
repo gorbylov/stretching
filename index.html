@@ -7,13 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday training companion: calm, clear, encouraging
-   IDEA a physiotherapy handout card: the coach video at the exact moment, technique beside it
-   PICTURE the embedded YouTube fragment of the exercise, start and end set to its chapter
-   COLOUR white / night ink, cobalt for structure, coral for target muscles and the timer
-   TYPE Onest 800 display + Onest 400 text
-   LAYOUT laptop: figure left, session or technique right; phone: title, figure, list, sticky start */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1118);--ink:light-dark(#14161d,#eceef5);--mute:light-dark(#5b6071,#9ca2b5);--line:light-dark(#e2e4ec,#272b38);--card:light-dark(#f4f5f9,#171a24);--co:light-dark(#2742d6,#8196ff);--co2:light-dark(#e9edff,#1b2245);--hot:light-dark(#f2482a,#ff7a5c);--hot2:light-dark(#fff0eb,#3a1e18);--far:light-dark(#b9bdca,#4b5168);--mat:light-dark(#eef1ff,#181e38)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1118);--ink:light-dark(#14161d,#eceef5);--mute:light-dark(#5b6071,#9ca2b5);--line:light-dark(#e2e4ec,#272b38);--card:light-dark(#f4f5f9,#171a24);--co:light-dark(#2742d6,#8196ff);--co2:light-dark(#e9edff,#1b2245);--hot:light-dark(#f2482a,#ff7a5c);--hot2:light-dark(#fff0eb,#3a1e18)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -34,11 +28,6 @@ a{color:var(--co)}
 .top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
 .brand{font-weight:800;font-size:20px;letter-spacing:-.02em;margin-right:auto;display:flex;align-items:center;gap:8px}
 .brand i{width:12px;height:12px;border-radius:50%;background:var(--hot);display:inline-block}
-.nav{display:flex;gap:4px}
-.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600}
-.nav a[aria-current=page]{background:var(--co);color:#fff}
-.sync{font-size:13px;color:var(--mute)}
-@media(max-width:520px){.sync{display:none}.nav a{padding:0 10px}}
 </style>
 <header class="top"><div class="wrap">
   <div class="brand"><i></i>Стрейчинг</div>
@@ -52,13 +41,12 @@ a{color:var(--co)}
 .day small{font-size:13px;color:var(--mute);white-space:nowrap}
 .day.sel{border-color:var(--co);background:var(--co2)}
 .day.now b::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--hot);margin-left:4px;vertical-align:middle}
-.day.done{box-shadow:inset 0 -4px 0 var(--co)}
 .today{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
 .figcard{background:var(--card);border-radius:22px;padding:14px}
 .tech{padding:14px 4px 2px}
 .tech h3{font-size:18px;margin:14px 0 6px}
 .tech .steps li{border-color:color-mix(in srgb,var(--ink) 12%,transparent)}
-.tech .box{background:var(--bg)}
+.tech .box{background:var(--card)}
 .tech .box.warn{background:var(--hot2)}
 .vbox{position:relative;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;background:#000}
 .vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -67,17 +55,30 @@ a{color:var(--co)}
 .vm button{min-height:36px}
 .figmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);padding:6px 6px 2px}
 .figmeta b{color:var(--ink);font-size:16px}
-.cap{font-weight:600;color:var(--co)}
-.sess h1{font-size:clamp(32px,4vw,46px);margin-bottom:16px}
-.sub{color:var(--mute);margin:6px 0 16px}
+#v-today h1{font-size:clamp(32px,4vw,46px);margin-bottom:16px}
+.list .ar{font-size:20px;color:var(--mute)}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;text-decoration:none}
+.pos{font-size:14px;color:var(--mute);white-space:nowrap}
+.exgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.exgrid h1{font-size:clamp(28px,3.4vw,42px);margin:8px 0 4px}
+.exnav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:22px}
+.navb{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:64px;padding:10px 16px;border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none}
+.navb small{font-size:13px;color:var(--mute)}
+.navb b{font-size:16px;line-height:1.25}
+.navb.nx{background:var(--hot);color:#fff;text-align:right}
+.navb.nx small{color:rgba(255,255,255,.85)}
+.navb.off{visibility:hidden}
+.figcard .vbox{margin:0}
+@media(max-width:860px){.exgrid{grid-template-columns:minmax(0,1fr)}}
 .seg{display:inline-flex;background:var(--card);border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
 .seg button{border:0;background:transparent;min-height:40px;padding:0 12px;border-radius:10px;font-weight:600;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.12);color:var(--co)}
 .list{list-style:none;margin:18px 0;padding:0;border-top:1px solid var(--line)}
 .list li{border-bottom:1px solid var(--line)}
-.list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:10px 4px;cursor:pointer;border-radius:10px}
-.list button:hover,.list button.on{background:var(--card)}
-.list button:focus-visible{outline:3px solid var(--co)}
+.list .lrow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:10px 4px;cursor:pointer;border-radius:10px}
+.list .lrow:hover{background:var(--card)}
+.list .lrow:focus-visible{outline:3px solid var(--co)}
 .tag{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;font-weight:800;font-size:13px;background:var(--co2);color:var(--co)}
 .list .nm{font-weight:600;line-height:1.25}
 .list .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
@@ -87,30 +88,16 @@ a{color:var(--co)}
 .btn.alt{background:var(--card);color:var(--ink)}
 .btn.sm{min-height:44px;font-size:15px;padding:0 16px}
 .note{font-size:13px;color:var(--mute)}
-.week{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
-.stat{background:var(--card);border-radius:16px;padding:14px 16px}
-.stat b{display:block;font-size:30px;letter-spacing:-.02em;line-height:1.1}
-.stat span{font-size:14px;color:var(--mute)}
-@media(max-width:860px){.today{grid-template-columns:minmax(0,1fr)}.figcard{position:static}}
-@media(max-width:600px){.day small{font-size:11px}.gobar{position:sticky;bottom:0;background:var(--bg);padding:10px 0 14px;border-top:1px solid var(--line)}.gobar .btn{flex:1;justify-content:center}}
+@media(max-width:600px){.day small{font-size:11px}.exnav{position:sticky;bottom:0;background:var(--bg);padding:10px 0 12px;margin-top:10px}}
 </style>
 <main>
 <section class="view wrap" id="v-today">
   <div class="days" id="days" role="tablist" aria-label="День тижня"></div>
-  <div class="today">
-    <div class="figcard"><div class="pvh"><b id="tfName"></b></div><div id="tfVid"></div><div id="tfTech" class="tech"></div></div>
-    <div class="sess">
-      <h1 id="sTitle">Сесія</h1>
-      <div class="seg" id="stage" role="group" aria-label="Етап програми">
-        <button data-s="0">Тижні 1–2</button><button data-s="1">Тижні 3–6</button><button data-s="2">Від 7 тижня</button>
-      </div>
-      <ol class="list" id="sList"></ol>
-      <div class="go gobar">
-        <button class="btn" id="startBtn"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg>Почати сесію</button>
-        
-      </div>
-    </div>
+  <h1 id="sTitle">Сесія</h1>
+  <div class="seg" id="stage" role="group" aria-label="Етап програми">
+    <button data-s="0">Тижні 1–2</button><button data-s="1">Тижні 3–6</button><button data-s="2">Від 7 тижня</button>
   </div>
+  <ol class="list" id="sList"></ol>
   <details class="prin" style="margin-top:28px"><summary>Базові принципи — прочитати перед стартом</summary>
     <ol>
       <li><b>Use it or lose it.</b> Гнучкість тримається, лише поки ви регулярно проходите повну амплітуду. Коротко щодня краще, ніж довго раз на тиждень.</li>
@@ -125,31 +112,15 @@ a{color:var(--co)}
   </details>
 </section>
 
+<section class="view wrap" id="v-ex" hidden></section>
+
 <style>
-.lhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.lhead h1{font-size:clamp(32px,4vw,46px)}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;min-height:44px;padding:0 16px;font-weight:600;font-size:15px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:18px;padding:10px 10px 14px;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
-.card:hover{transform:translateY(-2px)}
-.card:focus-visible{outline:3px solid var(--co)}
-.th{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--co2)}
-.th img{width:100%;height:100%;object-fit:cover;display:block}
-.th span{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.78);color:#fff;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px}
-.card h3{font-size:17px;padding:0 4px}
-.card p{margin:0;font-size:14px;color:var(--mute);padding:0 4px;line-height:1.35}
-.card .row{display:flex;gap:8px;align-items:center;padding:0 4px}
 .prin{background:var(--co2);border-radius:18px;padding:4px 18px;margin-bottom:22px}
 .prin summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 .prin ol{margin:0 0 14px;padding-left:22px}
 .prin li{margin:6px 0}
 </style>
 <style>
-.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;text-decoration:none;margin-bottom:8px}
-.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
-.detail h1{font-size:clamp(30px,3.6vw,44px)}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
 .pill{background:var(--hot2);color:var(--hot);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
 .pill.c{background:var(--co2);color:var(--co)}
@@ -163,218 +134,112 @@ a{color:var(--co)}
 .box p,.box ul{margin:0;font-size:15px}
 .box ul{padding-left:18px}
 .box.warn{background:var(--hot2)}
-.vid{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600}
-@media(max-width:860px){.detail{grid-template-columns:minmax(0,1fr)}}
-</style>
-<style>
-.ph{font-size:clamp(32px,4vw,46px);margin-bottom:6px}
-.tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin:14px 0 30px}
-.test{background:var(--card);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
-.test h3{font-size:17px}
-.test .how{font-size:13px;color:var(--mute);margin:0}
-.test .val{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.test .val b{font-size:30px;letter-spacing:-.02em}
-.test .val span{font-size:14px;white-space:nowrap}
-.up{color:var(--co)}.down{color:var(--hot)}
-.spark{height:44px;width:100%}
-.addrow{display:flex;gap:8px}
-.addrow input{flex:1;font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink);width:100%}
-.heat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;max-width:520px}
-.heat i{aspect-ratio:1;border-radius:4px;background:var(--card);display:block}
-.heat i.d{background:var(--co)}
-.heat i.t{outline:2px solid var(--hot);outline-offset:-2px}
-.hist{list-style:none;padding:0;margin:10px 0 0;max-width:720px}
-.hist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
-.hist time{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
-.x{border:0;background:transparent;min-width:44px;min-height:44px;border-radius:10px;color:var(--mute);font-size:18px}
-.x:hover{background:var(--card)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
-.empty{color:var(--mute);background:var(--card);border-radius:14px;padding:16px}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 </main>
-
-<style>
-.player{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;overflow:auto}
-.pbar{display:flex;align-items:center;gap:12px;padding:10px max(16px,3vw);border-bottom:1px solid var(--line)}
-.pbar .t{font-weight:700;margin-right:auto;font-size:15px}
-.segs{display:flex;gap:3px;padding:8px max(16px,3vw) 0}
-.segs i{flex:1;height:5px;border-radius:3px;background:var(--line)}
-.segs i.d{background:var(--co)}.segs i.c{background:var(--hot)}
-.pmain{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(14px,3vw,40px);padding:16px max(16px,3vw) 24px;max-width:1300px;width:100%;margin:0 auto;align-items:start}
-.pfig{background:var(--card);border-radius:22px;padding:12px}
-.pinfo h2{font-size:clamp(26px,3vw,38px)}
-.pinfo .next{font-size:14px;color:var(--mute);margin:4px 0 12px}
-.timer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin:8px 0 14px}
-.ring{position:relative;width:min(40vw,172px);aspect-ratio:1}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring .tx{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.ring b{font-size:clamp(34px,6vw,48px);font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1}
-.phase{font-size:20px;font-weight:700;line-height:1.2}
-.phase small{display:block;font-size:14px;color:var(--mute);font-weight:500;margin-top:4px}
-.ctrls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.ib{border:0;background:var(--card);border-radius:14px;min-height:52px;min-width:52px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:15px}
-.ib.main{background:var(--hot);color:#fff;min-width:120px}
-.pnf{display:flex;align-items:center;gap:10px;background:var(--co2);border-radius:14px;padding:8px 10px;margin-bottom:14px}
-.pnf .meter{flex:1;height:12px;border-radius:6px;background:var(--bg);overflow:hidden}
-.pnf .meter i{display:block;height:100%;width:0;background:var(--co);transition:width .25s linear}
-.pnf span{font-weight:700;font-size:15px;min-width:9em}
-.ptabs{display:flex;gap:4px;margin-bottom:6px}
-.ptabs button{border:0;background:transparent;min-height:40px;padding:0 12px;border-radius:10px;font-weight:600;color:var(--mute)}
-.ptabs button[aria-pressed=true]{background:var(--card);color:var(--ink)}
-.dlg{position:fixed;inset:0;z-index:60;background:rgba(10,12,20,.5);display:grid;place-items:center;padding:16px}
-.dlg>div{background:var(--bg);border-radius:20px;padding:22px;max-width:420px;width:100%}
-.dlg h3{font-size:22px;margin-bottom:8px}
-.dlg .go{margin-top:16px}
-.fin{max-width:640px;margin:8vh auto;padding:0 16px;text-align:center}
-.fin h2{font-size:clamp(34px,5vw,52px)}
-@media(max-width:860px){.pmain{grid-template-columns:minmax(0,1fr)}.pfig{padding:8px}}
-</style>
-<div class="player" id="player" hidden role="dialog" aria-label="Сесія">
-  <div class="pbar"><span class="t" id="pTitle"></span><button class="ib" id="pClose" aria-label="Закрити">Завершити</button></div>
-  <div class="segs" id="pSegs"></div>
-  <div id="pBody"></div>
-</div>
-<div class="dlg" id="dlg" hidden><div>
-  <h3>Завершити сесію?</h3><p class="note" id="dlgTxt"></p>
-  <div class="go"><button class="btn sm" id="dlgQuit">Вийти</button><button class="btn alt sm" id="dlgBack">Продовжити</button></div>
-</div></div>
-
 
 <script>
 {
 /* ---------- data ---------- */
 const YT={a:'LPnaVXUqG4A',f:'75h76-gfXSM',h:'KL5vZzohxlU',s:'1iIGtD_tZro',b:'Er_aCfipS2Y'};
 const BLK={A:'Щоденне ядро',B:'Стегна',C:'Плечі',D:'Спина'};
-const VIEW={side:'вид збоку',top:'вид згори',front:'вид спереду',head:'вид з боку голови',feet:'вид з боку ніг'};
 const S2=(l,s)=>[[`Права — ${l}`,s],[`Ліва — ${l}`,s]];
 const EX=[
 {id:'a1',b:'A',n:'90/90',t:'Сідничні, грушоподібний, ротація стегна',tg:['сідничні','грушоподібний','ротація стегна'],dose:'Розминка 5 разів у кожен бік, потім ~2 хв на сторону',
- ph:[['Розминка «двірники»',40],['Права нога попереду',120],['Ліва нога попереду',120]],pnf:1,v:'top',
- vid:[YT.a,25,'пояснення 0:25'],vid2:[YT.f,25,'разом з Томом 0:25'],
+ ph:[['Розминка «двірники»',40],['Права нога попереду',120],['Ліва нога попереду',120]],pnf:1,
  st:['Сядьте, стопи трохи ширше плечей, руки позаду, корпус рівний.','«Двірники»: опустіть обидва коліна вліво, пауза, потім вправо. 5 разів у кожен бік, груди дивляться вперед.','Обидві ноги зігнуті під 90°. Нахиліться над передньою ногою, накочуючи таз, а не круглячи спину. Груднина над коліном.','PNF: тисніть передньою ногою вниз «через тіло», напружуючи внутрішню поверхню стегна. 5 с наростання, видих — глибше. Ще 10–15 с, груднину ближче до стопи.','Розверніться до задньої ноги: опускайте її коліно до підлоги, корпус до задньої стопи.','Активно: одне коліно на підлозі, друге піднімайте сідничним м\'язом. 5 повторів з паузою.'],
- cue:'Груднина до коліна — тіло великого сідничного; до стопи — грушоподібний. Рух іде від таза, поперек вирівнюється.',bad:['Кругла спина замість нахилу таза','Корпус «відвертається» вбік під час двірників'],ez:'Руки опираються позаду, менша амплітуда двірників.',hd:'Двірники без опори на руки; глибший нахил до стопи.',
- hl:['lU','mU'],caps:['вихідне','нахил над передньою ногою','поворот до задньої ноги']},
+ cue:'Груднина до коліна — тіло великого сідничного; до стопи — грушоподібний. Рух іде від таза, поперек вирівнюється.',bad:['Кругла спина замість нахилу таза','Корпус «відвертається» вбік під час двірників'],ez:'Руки опираються позаду, менша амплітуда двірників.',hd:'Двірники без опори на руки; глибший нахил до стопи.'},
 {id:'a2',b:'A',n:'Couch stretch',t:'Квадрицепс, згиначі стегна',tg:['квадрицепс','згиначі стегна'],dose:'60–90 с на сторону, 2–3 PNF',
- ph:S2('заднє коліно біля стіни',90),pnf:1,v:'side',vid:[YT.a,90,'пояснення 1:30'],vid2:[YT.f,318,'разом з Томом 5:18'],
+ ph:S2('заднє коліно біля стіни',90),pnf:1,
  st:['Коліно задньої ноги впритул до стіни чи дивана, гомілка вертикально вздовж неї, носок витягнутий.','Передня нога кроком уперед, руки на підлогу або блоки. Гравітація опускає таз.','Підкрутіть таз назад і стисніть сідниці — це головне.','PNF: тягніть заднє коліно вперед (згинач стегна) 5 с, видих — таз ближче до підлоги.','Піднімайтеся вище: руки на блоки, потім на коліно. Ще PNF.','Повністю вертикально, сідниця до п\'яти. Тут PNF — тисніть стопою в стіну. Утримайте 15 с.'],
- cue:'Якість положення таза важливіша за висоту корпусу.',bad:['Прогин у попереку, щоб піднятися вище','Таз розвернутий убік'],ez:'Коліно трохи далі від стіни, залишайтеся низько на руках.',hd:'Повністю вертикальний корпус, сідниця до п\'яти.',
- hl:['lU'],caps:['низько, руки на блоках','вертикально, таз підкручений'],props:{wall:37,blocks:[[88,106,18,12]]}},
+ cue:'Якість положення таза важливіша за висоту корпусу.',bad:['Прогин у попереку, щоб піднятися вище','Таз розвернутий убік'],ez:'Коліно трохи далі від стіни, залишайтеся низько на руках.',hd:'Повністю вертикальний корпус, сідниця до п\'яти.'},
 {id:'a3',b:'A',n:'Глибокий присід з ротацією',t:'Привідні, гомілковостопи, поперек, грудний відділ',tg:['привідні','гомілковостопи','грудний відділ'],dose:'5 розкриттів + 5 ротацій на сторону',
- ph:[['Похитування',20],['Розкриття — ліве коліно',30],['Розкриття — праве коліно',30],['Ротація — ліва рука вгору',30],['Ротація — права рука вгору',30]],v:'side',vid:[YT.a,169,'пояснення 2:49'],vid2:[YT.f,564,'разом з Томом 9:24'],
+ ph:[['Похитування',20],['Розкриття — ліве коліно',30],['Розкриття — праве коліно',30],['Ротація — ліва рука вгору',30],['Ротація — права рука вгору',30]],
  st:['Найглибший присід, який утримуєте. Важко — тримайтеся за опору, сядьте на низький стілець або підкладіть щось під п\'яти.','Похитайтеся з боку в бік — знайдіть обмеження.','Рукою виштовхуйте коліно назовні, переносячи вагу на іншу ногу. Ціль — випрямити руку. 5 повторів з паузою.','Ротація: одна рука на протилежній щиколотці, друга йде вгору — спершу зігнутий лікоть якомога вище, потім пряма рука.','Протилежне плече тягнеться вниз у простір між ногами. Вдих — вгору, видих — вниз.'],
- cue:'Спочатку зігнутий лікоть, потім пряма рука — так ротація йде саме з грудного відділу.',bad:['Ротація лише рукою, без грудної клітки','Стояння на носках без опори'],ez:'Опора попереду або низький стілець під тазом.',hd:'Без опори, довше утримання внизу.',
- hl:['t','lU','mU'],caps:['руки внизу','зігнутий лікоть угору','пряма рука до стелі']},
+ cue:'Спочатку зігнутий лікоть, потім пряма рука — так ротація йде саме з грудного відділу.',bad:['Ротація лише рукою, без грудної клітки','Стояння на носках без опори'],ez:'Опора попереду або низький стілець під тазом.',hd:'Без опори, довше утримання внизу.'},
 {id:'a4',b:'A',n:'Вис',t:'Найширші, згинання плеча, декомпресія хребта',tg:['найширші','плечі','хребет'],dose:'2 хв сумарно, паузи дозволені',
- ph:[['Прямий хват',60],['Зворотний хват',60]],v:'side',vid:[YT.a,220,'пояснення 3:40'],vid2:[YT.f,751,'разом з Томом 12:31'],
+ ph:[['Прямий хват',60],['Зворотний хват',60]],
  st:['Прямий хват (долоні від себе), руки прямі, тіло повністю пасивне. Ноги можуть допомагати, торкаючись підлоги.','Відведіть ноги трохи назад — «висяча кобра»: глибокий натяг по всьому тілу й латах, менше навантаження на хват.','Погойдуйтеся з боку в бік.','Другий підхід — зворотний хват (долоні до себе): найширший м\'яз обертає плече всередину, тож натяг сильніший.','Втягніть груднину і «закрийте» ребра, плечі піднімаються до вух.'],
- cue:'Рахується сумарний час: можна стати на 10 с і продовжити.',bad:['Активне «тримання» плечима замість пасивного вису','Прогин у попереку з відкритими ребрами'],ez:'Ноги допомагають, поки не зміцніє хват.',hd:'Бічна кобра й German hang з блоку C.',
- hl:['aU','bU','t'],caps:['пасивний вис, ноги допомагають','висяча кобра'],props:{bar:[64,136,8]}},
+ cue:'Рахується сумарний час: можна стати на 10 с і продовжити.',bad:['Активне «тримання» плечима замість пасивного вису','Прогин у попереку з відкритими ребрами'],ez:'Ноги допомагають, поки не зміцніє хват.',hd:'Бічна кобра й German hang з блоку C.'},
 {id:'a5',b:'A',n:'Elephant walk',t:'Задня поверхня стегна, сідниці, поперек',tg:['задня поверхня стегна','поперек'],dose:'~60 с ходьби + 15–30 с складки',
- ph:[['Elephant walk',60],['Статична складка',20]],v:'side',vid:[YT.a,268,'пояснення 4:28'],vid2:[YT.f,910,'разом з Томом 15:10'],
+ ph:[['Elephant walk',60],['Статична складка',20]],
  st:['Нахил уперед із м\'якими колінами, живіт лежить на стегнах. Руки на підлозі або на блоках.','Одну ногу випрямте, відтискаючи коліно назад; другу зігніть, коліно вперед.','Пауза кілька секунд, поміняйте ноги. Міняйте на кожному вдиху чи видиху.','Поступово опускайте руки нижче, живіт ближче до стегон.','Варіант: ковзніть руками в бік зігнутої ноги — додасться скручування.','Фініш: складка на прямих ногах, руками підтягуйте себе глибше.'],
- cue:'Темп повільний, зміна ніг — разом із диханням.',bad:['Різкі пружинні рухи','Прямі ноги з самого початку'],ez:'Руки на блоках, коліна зігнуті більше.',hd:'Руки на підлозі, додайте скручування.',
- hl:['lU','lL'],caps:['ближня нога пряма','дальня нога пряма'],props:{blocks:[[116,110,18,8]]}},
+ cue:'Темп повільний, зміна ніг — разом із диханням.',bad:['Різкі пружинні рухи','Прямі ноги з самого початку'],ez:'Руки на блоках, коліна зігнуті більше.',hd:'Руки на підлозі, додайте скручування.'},
 {id:'b1',b:'B',n:'Внутрішня ротація лежачи',t:'Внутрішня ротація стегна',tg:['ротація стегна'],dose:'3 × 10 с активно + 30 с пасивно',
- ph:[['Активно: 3 × 10 с',45],['Пасивно, коліна до центру',30]],v:'feet',vid:[YT.h,36,'відео 0:36'],
+ ph:[['Активно: 3 × 10 с',45],['Пасивно, коліна до центру',30]],
  st:['Лежачи на спині, стегна й коліна зігнуті під 90°.','Кулаки між колінами, стисніть їх.','Не розводячи колін, тягніть стопи в сторони якомога ширше. 10 с.','3 повтори з короткою паузою. Ціль — 20–30° між гомілкою і середньою лінією.','Пасивно: стопи на підлогу широко, руками притисніть коліна до центру. 30 с, поступово ставлячи стопи ширше.'],
- cue:'Внутрішня ротація потрібна для будь-якого нахилу з таза — тяги, складки.',bad:['Коліна розходяться разом зі стопами'],ez:'Менша амплітуда, коротше утримання.',hd:'Довше утримання в активній фазі.',warn:'Судома в стегні — нормально. Струсіть ногу і продовжуйте.',
- hl:['lL','mL'],caps:['стопи разом','стопи в сторони']},
+ cue:'Внутрішня ротація потрібна для будь-якого нахилу з таза — тяги, складки.',bad:['Коліна розходяться разом зі стопами'],ez:'Менша амплітуда, коротше утримання.',hd:'Довше утримання в активній фазі.',warn:'Судома в стегні — нормально. Струсіть ногу і продовжуйте.'},
 {id:'b2',b:'B',n:'Сидяча «четвірка» → голуб',t:'Задня капсула стегна, сідничні',tg:['сідничні','зовнішня ротація'],dose:'2 хв на сторону',
- ph:S2('нога зверху',120),v:'side',vid:[YT.h,94,'відео 1:34'],
+ ph:S2('нога зверху',120),
  st:['Сядьте, одну ногу підігніть під себе на підлозі.','Стопу другої поставте за коліно першої й обійміть цю ногу, притягуючи до грудей.','Тримайте 2 хв, поступово опускаючи плече в бік підлоги — натяг зміщується.','Голуб для просунутих: передня гомілка трохи гостріше за 90°, «перекочуйте» таз уперед, опускаючи стегно задньої ноги.','Ускладнення — дотягнутися протилежним плечем до підлоги.'],
- cue:'Довге утримання з поступовим зануренням працює краще за силу.',bad:['Кругла спина замість нахилу'],ez:'Сидяча «четвірка» з рівним корпусом.',hd:'Голуб, плече до підлоги.',
- hl:['lU'],caps:['обійняти коліно','плече до підлоги']},
+ cue:'Довге утримання з поступовим зануренням працює краще за силу.',bad:['Кругла спина замість нахилу'],ez:'Сидяча «четвірка» з рівним корпусом.',hd:'Голуб, плече до підлоги.'},
 {id:'b3',b:'B',n:'Поза кравця біля стіни',t:'Привідні м\'язи (пах)',tg:['привідні'],dose:'2 хв з PNF',
- ph:[['Метелик з PNF',120]],pnf:1,v:'front',vid:[YT.h,139,'відео 2:19'],
+ ph:[['Метелик з PNF',120]],pnf:1,
  st:['Сядьте спиною до стіни чи дивана — опора дає згиначам стегна розслабитися.','Стопи разом, якомога ближче до таза, але без ковзання. Коліна майже на рівні плечей — підкладіть подушку під таз.','Притискайте коліна вниз руками або вагою (гантель, рюкзак) — тут можна дати чимале навантаження.','PNF: піднімайте коліна проти рук 10 с, потім, стискаючи сідниці, опустіть їх нижче.'],
- cue:'Привідні у вигідному положенні — не бійтеся тиснути.',bad:['Спина відривається від стіни','Стопи «втікають» від таза'],ez:'Подушка під тазом, стопи далі.',hd:'Вага на стегнах.',
- hl:['lU','mU'],caps:['коліна вгорі','коліна опускаються'],props:{wallback:1}},
+ cue:'Привідні у вигідному положенні — не бійтеся тиснути.',bad:['Спина відривається від стіни','Стопи «втікають» від таза'],ez:'Подушка під тазом, стопи далі.',hd:'Вага на стегнах.'},
 {id:'b4',b:'B',n:'Присід → складка',t:'Задня поверхня стегна',tg:['задня поверхня стегна'],dose:'60–90 с повільно туди-назад',
- ph:[['Присід → складка',75]],v:'side',vid:[YT.h,222,'відео 3:42'],
+ ph:[['Присід → складка',75]],
  st:['Нахил уперед із трохи зігнутими ногами, руки на підлогу. Не дістаєте — на блоки.','Присядьте наскільки дозволяє гнучкість і притисніть живіт до стегон.','Не відриваючи живота, випрямляйте ноги в складку.','Затримайтеся на кілька секунд у максимальному натягу.','Повільно туди-назад 60–90 с, з кожним разом трохи глибше.'],
- cue:'Контакт живота зі стегнами — головний орієнтир.',bad:['Живіт відривається, спина круглішає'],ez:'Руки на блоках.',hd:'Довша пауза внизу, руки за п\'ятами.',
- hl:['lU','lL'],caps:['присід, живіт на стегнах','ноги прямі']},
+ cue:'Контакт живота зі стегнами — головний орієнтир.',bad:['Живіт відривається, спина круглішає'],ez:'Руки на блоках.',hd:'Довша пауза внизу, руки за п\'ятами.'},
 {id:'b5',b:'B',n:'Згиначі → couch stretch',t:'Згиначі стегна, квадрицепс',tg:['згиначі стегна','квадрицепс'],dose:'2 хв на сторону',
- ph:S2('заднє коліно біля стіни',120),pnf:1,v:'side',vid:[YT.h,259,'відео 4:19'],
+ ph:S2('заднє коліно біля стіни',120),pnf:1,
  st:['Почніть низько: коліно біля стіни, руки на підлозі, спина рівна, таз підкручений.','Протягом 2 хв поступово випрямляйтеся, не втрачаючи положення таза.','Внизу PNF — тягніть коліно вперед. Вгорі — тисніть стопою в стіну. Після кожного скорочення — глибше.'],
- cue:'Та сама техніка, що A2, але довше і з чіткою прогресією висоти.',bad:['Прогин у попереку'],ez:'Залишайтеся низько.',hd:'Повний couch stretch.',
- hl:['lU'],caps:['низько','вище'],props:{wall:37}},
+ cue:'Та сама техніка, що A2, але довше і з чіткою прогресією висоти.',bad:['Прогин у попереку'],ez:'Залишайтеся низько.',hd:'Повний couch stretch.'},
 {id:'c1',b:'C',n:'Sleeper stretch',t:'Внутрішня ротація, задня капсула плеча',tg:['задня капсула плеча'],dose:'2 хв на руку',
- ph:[['Права рука',120],['Ліва рука',120]],v:'top',vid:[YT.s,23,'відео 0:23'],
+ ph:[['Права рука',120],['Ліва рука',120]],
  st:['Ляжте на бік. Нижня рука відведена під 90°, лікоть зігнутий під 90°.','Лежіть прямо на плечі, не відкочуйтеся корпусом назад.','Опускайте передпліччя вперед до підлоги і допомагайте другою рукою майже до максимуму.','Тримайте 2 хв з помірним тиском, поступово глибше.'],
- cue:'Орієнтир — 0–20° від підлоги; для стійки на руках чи моста — до пласкої позиції.',bad:['Корпус відкочується назад','Різкий тиск'],ez:'Менший тиск, коротше.',hd:'Якщо легко й без натягу — вправа вам не потрібна.',
- hl:['aU','aL'],caps:['передпліччя вгору','передпліччя до підлоги']},
+ cue:'Орієнтир — 0–20° від підлоги; для стійки на руках чи моста — до пласкої позиції.',bad:['Корпус відкочується назад','Різкий тиск'],ez:'Менший тиск, коротше.',hd:'Якщо легко й без натягу — вправа вам не потрібна.'},
 {id:'c2',b:'C',n:'Активна зовнішня ротація лежачи',t:'Зовнішня ротація, середина спини',tg:['ротатори плеча','середина спини'],dose:'5 × 10 с максимальних підйомів',
- ph:[['Підйоми 5 × 10 с',75]],v:'head',vid:[YT.s,72,'відео 1:12'],
+ ph:[['Підйоми 5 × 10 с',75]],
  st:['Ляжте на живіт. Лікті на рівні плечей на йога-блоках, руки 90/90.','Тисніть ліктями вниз і піднімайте кисті вгору — плече обертається назовні.','Зведіть лопатки, ввімкніть середину спини, стисніть кулаки.','5 підйомів по 10 с з максимальним зусиллям.'],
- cue:'Дроп-сет: 1–2 кг на перші 2–3 повтори, потім без ваги — більша амплітуда.',bad:['Лікті відриваються від блоків','Підйом за рахунок прогину в попереку'],ez:'Без блоків, менше зусилля.',hd:'Дроп-сет з вагою.',
- hl:['aL','bL'],caps:['кисті внизу','кисті вгору'],props:{blocks:[[70,106,14,12],[116,106,14,12]]}},
+ cue:'Дроп-сет: 1–2 кг на перші 2–3 повтори, потім без ваги — більша амплітуда.',bad:['Лікті відриваються від блоків','Підйом за рахунок прогину в попереку'],ez:'Без блоків, менше зусилля.',hd:'Дроп-сет з вагою.'},
 {id:'c3',b:'C',n:'Розтяжка грудних з гантелями',t:'Великий і малий грудний',tg:['грудні'],dose:'60 с',
- ph:[['Розтяжка грудних',60]],v:'head',vid:[YT.s,123,'відео 2:03'],
+ ph:[['Розтяжка грудних',60]],
  st:['Ляжте на лаву з гантелями 2–3 кг. Ноги на лаві, хвостик підкручений, спина пласко.','Опускайте руки в сторони, кисті на рівні очей, обертаючи руки так, щоб унизу великий палець дивився в підлогу.','Кисті на рівні очей — великий грудний; руки вище, буквою Y — малий грудний. Знайдіть свій кут.','60 с, тягніться кистями до підлоги, напружуйте середину спини.'],
- cue:'Вага невелика: працює гравітація, а не кілограми.',bad:['Прогин у попереку','Важкі гантелі'],ez:'Легші гантелі або без них.',hd:'Довше утримання, кут Y.',
- hl:['aU','bU'],caps:['руки над грудьми','руки опущені в сторони'],props:{bench:[80,82,40],dbs:1}},
+ cue:'Вага невелика: працює гравітація, а не кілограми.',bad:['Прогин у попереку','Важкі гантелі'],ez:'Легші гантелі або без них.',hd:'Довше утримання, кут Y.'},
 {id:'c4',b:'C',n:'Висяча бічна кобра',t:'Найширший м\'яз, бічна лінія',tg:['найширший','бічна лінія'],dose:'60 с на сторону',
- ph:S2('рука на кільці',60),pnf:1,v:'front',vid:[YT.s,220,'відео 3:40'],
+ ph:S2('рука на кільці',60),pnf:1,
  st:['Кільце чи турнік на рівні голови і нижча опора для руки, що допомагає.','Візьміться, опустіться, ногу тієї ж сторони відведіть назад і схрестіть.','Гравітація тягне плече вгору; вдавлюйте таз у дугу.','Не прогинайтеся: груднина втягнута, груди пласкі.','PNF: тягніть плече вниз 5–10 с, потім глибше.'],
- cue:'Важче — переносьте вагу на розтягнуту руку аж до вису на одній руці.',bad:['Розгинання хребта замість натягу лата'],ez:'Більше ваги на руці-помічниці.',hd:'Вис на одній руці.',
- hl:['aU','t'],caps:['вис, таз нейтрально','таз у дугу'],props:{rings:[[106,10]],support:[56,72,20]}},
+ cue:'Важче — переносьте вагу на розтягнуту руку аж до вису на одній руці.',bad:['Розгинання хребта замість натягу лата'],ez:'Більше ваги на руці-помічниці.',hd:'Вис на одній руці.'},
 {id:'c5',b:'C',n:'German hang (прогресія)',t:'Розгинання плеча, грудні, біцепс',tg:['передня поверхня плеча','грудні'],dose:'60 с',
- ph:[['German hang стоячи',60]],pnf:1,v:'side',vid:[YT.s,273,'відео 4:33'],
+ ph:[['German hang стоячи',60]],pnf:1,
  st:['Рівень 1: кільця на рівні грудей. Долоні вниз, йдіть уперед, руки йдуть за спину.','Лопатки зведені — інакше натяг на грудні зникає.','Сильніше — опускайте таз нижче.','Рівень 2: опускання з вису, ноги допомагають унизу. Рівень 3: повний вис без допомоги.','PNF: тягніть кисті вниз до стегон (біцепс, грудні), потім глибше.'],
- cue:'Прогресуйте повільно: більшість користі — ще до повного вису.',bad:['Заокруглені лопатки','Поспіх із рівнями'],ez:'Рівень 1, таз вище.',hd:'Рівні 2–3.',
- hl:['aU','bU'],caps:['крок уперед','таз нижче'],props:{rings:[[79,62]]}},
+ cue:'Прогресуйте повільно: більшість користі — ще до повного вису.',bad:['Заокруглені лопатки','Поспіх із рівнями'],ez:'Рівень 1, таз вище.',hd:'Рівні 2–3.'},
 {id:'d1',b:'D',n:'Сегментація біля стіни',t:'Усі відділи хребта разом',tg:['шия','грудний','поперек'],dose:'8–10 повільних циклів (орієнтовно)',
- ph:[['Прогин ↔ скручування',45]],v:'side',vid:[YT.b,38,'відео 0:38'],
+ ph:[['Прогин ↔ скручування',45]],
  st:['Станьте біля стіни. Три точки контакту: потилиця, між лопатками, низ попереку.','Нахиліть таз уперед і підніміть груднину — спина прогинається. Одночасно підборіддя до грудей, шия до стіни.','Підкрутіть таз, поперек до стіни, погляд угору.','Плавно чергуйте дві крайності, зберігаючи всі три точки.'],
- cue:'Вчить узгоджувати шийний, грудний і поперековий відділи.',bad:['Втрата контакту зі стіною'],ez:'Менша амплітуда.',hd:'Повільніший темп, більша амплітуда.',
- hl:['t'],caps:['прогин, підборіддя вниз','поперек до стіни, погляд угору'],props:{wall:86}},
+ cue:'Вчить узгоджувати шийний, грудний і поперековий відділи.',bad:['Втрата контакту зі стіною'],ez:'Менша амплітуда.',hd:'Повільніший темп, більша амплітуда.'},
 {id:'d2',b:'D',n:'Jefferson curl',t:'Згинання хребта, задня поверхня стегна',tg:['хребет','задня поверхня стегна'],dose:'5–8 повільних повторів (орієнтовно)',
- ph:[['Jefferson curl',60]],v:'side',vid:[YT.b,83,'відео 1:23'],
+ ph:[['Jefferson curl',60]],
  st:['Почніть без ваги. Стоячи, підборіддя до грудей.','Скручуйтеся вперед хребець за хребцем, зверху вниз.','Таз не відводьте назад — це не нахил з таза. Таз підкручений.','Руки тягнуться до підлоги.','Підйом навпаки: спершу таз, потім спина знизу вгору, голова остання.'],
- cue:'Вагу додавайте повільно і ніколи коштом якості руху.',bad:['Таз відходить назад зарано','Важка вага на старті'],ez:'Без ваги, неповна амплітуда.',hd:'Гантель чи гиря в руках.',
- hl:['t','lU','lL'],caps:['підборіддя до грудей','половина','внизу']},
+ cue:'Вагу додавайте повільно і ніколи коштом якості руху.',bad:['Таз відходить назад зарано','Важка вага на старті'],ez:'Без ваги, неповна амплітуда.',hd:'Гантель чи гиря в руках.'},
 {id:'d3',b:'D',n:'Розгинання лежачи на животі',t:'Розгинання хребта, поперек',tg:['розгиначі спини','сідничні'],dose:'5–8 повторів з паузою (орієнтовно)',
- ph:[['Підйоми з паузою',60]],v:'side',vid:[YT.b,143,'відео 2:23'],
+ ph:[['Підйоми з паузою',60]],
  st:['Ляжте на живіт, стопи зафіксуйте під диваном чи об стіну.','Рух з голови: погляд угору, потім плечі, груднина, руки.','Руки тягнуться вгору й назад, долоні розвертаються вгору.','Стисніть сідниці, таз у підлогу — найбільший прогин.','Пауза вгорі кілька секунд, опускання під контролем.'],
- cue:'Голова веде, хребет розгинається по сегментах.',bad:['Ривок угору','Таз відривається від підлоги'],ez:'Допомагайте руками від підлоги.',hd:'Руки за головою; гіперекстензія в залі.',
- hl:['t'],caps:['лежачи','прогин'],props:{wall:20}},
+ cue:'Голова веде, хребет розгинається по сегментах.',bad:['Ривок угору','Таз відривається від підлоги'],ez:'Допомагайте руками від підлоги.',hd:'Руки за головою; гіперекстензія в залі.'},
 {id:'d4',b:'D',n:'Кола рукою + «двірники»',t:'Ротація грудного відділу, косі м\'язи',tg:['грудний відділ','косі м\'язи'],dose:'~2 хв на сторону',
- ph:S2('кола рукою',120),v:'top',vid:[YT.b,247,'відео 4:07'],
+ ph:S2('кола рукою',120),
  st:['Ляжте на бік, стегна й коліна під 90°, обидві руки витягнуті перед собою.','Верхньою рукою повільно описуйте найбільше коло навколо голови й тулуба, кисть весь час ковзає по підлозі.','Застрягли — глибокий вдих, на видиху м\'яко пройдіть точку.','Ноги не рухаються. Відриваються — підкладіть опору під коліна.','«Двірники» на спині: коліна в один бік, рука в інший, обидва плечі на підлозі.'],
- cue:'Ротація з хребта, а не з таза — тому таз зафіксований.',bad:['Коліна відриваються','Кисть відривається від підлоги'],ez:'Подушка під коліна.',hd:'Легка вага в руці.',
- hl:['t','aU'],caps:['рука попереду','над головою','позаду','до стегна']},
+ cue:'Ротація з хребта, а не з таза — тому таз зафіксований.',bad:['Коліна відриваються','Кисть відривається від підлоги'],ez:'Подушка під коліна.',hd:'Легка вага в руці.'},
 {id:'d5',b:'D',n:'Бічний нахил у випаді',t:'Бічна поверхня тіла',tg:['бічна лінія','косі м\'язи'],dose:'5–8 на сторону (орієнтовно)',
- ph:S2('бічний нахил',30),v:'front',vid:[YT.b,332,'відео 5:32'],
+ ph:S2('бічний нахил',30),
  st:['Невеликий випад: передня нога пряма, задня зігнута — таз з боку задньої ноги опускається.','Руку з боку, де таз опустився, тягніть угору й навскіс — хребет згинається вбік.','Другою рукою тягніться вниз уздовж ноги — нахил глибший.'],
- cue:'Спершу повна амплітуда, потім сила з вагою.',bad:['Нахил уперед замість убік'],ez:'Менша амплітуда.',hd:'Гантель у руці, що тягнеться вниз.',
- hl:['t'],caps:['нейтрально','нахил убік']}
+ cue:'Спершу повна амплітуда, потім сила з вагою.',bad:['Нахил уперед замість убік'],ez:'Менша амплітуда.',hd:'Гантель у руці, що тягнеться вниз.'}
 ];
-const byId=Object.fromEntries(EX.map(e=>[e.id,e]));
 const PLAN=[['A','B'],['A','C'],['A','D'],['A'],['A','B'],['A','C','D'],['A']];
 const DAYS=['Пн','Вт','Ср','Чт','Пт','Сб','Нд'];
 const DAYF=['понеділок','вівторок','середа','четвер','пʼятниця','субота','неділя'];
-const TESTS=[
- {k:'fold',n:'Складка стоячи',u:'см',how:'Від кінчиків пальців до підлоги; долоні на підлозі — мінус.',lo:1},
- {k:'squat',n:'Глибокий присід',u:'с',how:'Секунди без опори, п\'яти на підлозі.',lo:0},
- {k:'couch',n:'Couch stretch',u:'см',how:'Від сідниці до п\'яти у вертикальній позиції.',lo:1},
- {k:'ir',n:'Внутрішня ротація стегна',u:'°',how:'Кут гомілки від середньої лінії (ціль 20–30°).',lo:0},
- {k:'sleeper',n:'Sleeper stretch',u:'°',how:'Кут передпліччя до підлоги (ціль 0–20°).',lo:1},
- {k:'hang',n:'Вис',u:'с',how:'Секунди без паузи і без опори на ноги.',lo:0}];
 
 /* ---------- state ---------- */
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const wd=d=>(d.getDay()+6)%7;
 const fresh=()=>({stage:0,u:0});
 let S=fresh();
-try{const r=JSON.parse(localStorage.getItem('stretch-v1')||'null');if(r&&typeof r==='object')S=Object.assign(fresh(),r);}catch(e){}
-const save=()=>{S.u=Date.now();try{localStorage.setItem('stretch-v1',JSON.stringify(S));}catch(e){}
+try{const r=JSON.parse(localStorage.getItem('stretch-v1')||'null');if(r&&typeof r==='object')S=Object.assign(fresh(),r)}catch(e){}
+const save=()=>{S.u=Date.now();try{localStorage.setItem('stretch-v1',JSON.stringify(S))}catch(e){}
  };
 let selDay=wd(new Date());
 
 /* ---------- video ---------- */
-const f1=v=>v.toFixed(1);
 const VID={a1:[[YT.a,25,90],[YT.f,25,318]],a2:[[YT.a,90,138],[YT.f,318,564]],a3:[[YT.a,169,220],[YT.f,564,751]],a4:[[YT.a,220,268],[YT.f,751,910]],a5:[[YT.a,268,315],[YT.f,910,1014]],
  b1:[[YT.h,36,94]],b2:[[YT.h,94,139]],b3:[[YT.h,139,185]],b4:[[YT.h,222,259]],b5:[[YT.h,259,315]],
  c1:[[YT.s,23,72]],c2:[[YT.s,72,123]],c3:[[YT.s,123,185]],c4:[[YT.s,220,273]],c5:[[YT.s,273,339]],
@@ -385,128 +250,68 @@ const vsrc=v=>`https://www.youtube-nocookie.com/embed/${v[0]}?start=${v[1]}&end=
 const vurl=v=>`https://www.youtube.com/watch?v=${v[0]}&t=${v[1]}s`;
 function vblock(e,uid){const vs=VID[e.id],m=Math.min(vmode,vs.length-1),v=vs[m];
  return `<div class="vbox"><iframe id="${uid}" src="${vsrc(v)}" title="${e.n} — відео" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
- <div class="figmeta"><span>Фрагмент ${ts(v[1])}–${ts(v[2])} · <a href="${vurl(v)}" target="_blank" rel="noopener">відкрити на YouTube</a></span>${vs.length>1?`<span class="seg vm" role="group" aria-label="Версія відео"><button data-m="0" aria-pressed="${m===0}">Пояснення</button><button data-m="1" aria-pressed="${m===1}">Разом з Томом</button></span>`:''}</div>`;}
-function bindVm(root,rerender){root.querySelectorAll('.vm button').forEach(b=>b.onclick=()=>{vmode=+b.dataset.m;rerender();});}
-const thumb=e=>{const v=VID[e.id][0];return `<div class="th"><img src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" loading="lazy"><span>${ts(v[1])}</span></div>`;};
+ <div class="figmeta"><span>Фрагмент ${ts(v[1])}–${ts(v[2])} · <a href="${vurl(v)}" target="_blank" rel="noopener">відкрити на YouTube</a></span>${vs.length>1?`<span class="seg vm" role="group" aria-label="Версія відео"><button data-m="0" aria-pressed="${m===0}">Пояснення</button><button data-m="1" aria-pressed="${m===1}">Разом з Томом</button></span>`:''}</div>`}
+function bindVm(root,rerender){root.querySelectorAll('.vm button').forEach(b=>b.onclick=()=>{vmode=+b.dataset.m;rerender()})}
 
 /* ---------- helpers ---------- */
 const $=id=>document.getElementById(id);
-const exSecs=e=>e.ph.reduce((a,p)=>a+p[1],0)+10+5*(e.ph.length-1);
-const mm=s=>{s=Math.max(0,Math.ceil(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;};
-const mins=s=>Math.round(s/60);
-const vidA=v=>`<a class="vid" href="https://www.youtube.com/watch?v=${v[0]}&t=${v[1]}s" target="_blank" rel="noopener"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" rx="4" fill="currentColor"/><path d="M9 4.5l6 3.5-6 3.5z" fill="var(--bg)"/></svg>${v[2]}</a>`;
 function session(day,stage){
  const bl=PLAN[day];let r=[1,2,3][stage];if(bl.length>2)r=1;const items=[];
  for(const b of bl){let ex=EX.filter(e=>e.b===b);if(b==='A'&&bl.includes('B'))ex=ex.filter(e=>e.id!=='a2');
-  if(b==='A')ex.forEach(e=>items.push({e,r:0}));else for(let k=1;k<=r;k++)ex.forEach(e=>items.push({e,r:r>1?k:0}));}
- return {bl,r,items,secs:items.reduce((a,x)=>a+exSecs(x.e),0)};
+  if(b==='A')ex.forEach(e=>items.push({e,r:0}));else for(let k=1;k<=r;k++)ex.forEach(e=>items.push({e,r:r>1?k:0}))}
+ return {bl,r,items};
 }
 const blName=bl=>bl.map(b=>b==='A'?'Ядро':BLK[b]).join(' + ');
 
-/* ---------- today ---------- */
-let pick=0;
+/* ---------- day list ---------- */
+const mins=e=>Math.max(1,Math.round(e.ph.reduce((a,p)=>a+p[1],0)/60));
+function dayTitle(d){const td=wd(new Date());return (d===td?'Сьогодні':DAYF[d][0].toUpperCase()+DAYF[d].slice(1))+': '+blName(PLAN[d]);}
 function renderToday(){
- const now=new Date(),td=wd(now),wk0=new Date(now);wk0.setDate(now.getDate()-td);
- $('days').innerHTML=DAYS.map((d,i)=>{const dt=new Date(wk0);dt.setDate(wk0.getDate()+i);
-  return `<button class="day${i===selDay?' sel':''}${i===td?' now':''}" role="tab" aria-selected="${i===selDay}" data-d="${i}"><b>${d}</b><small>${PLAN[i].join('+')}</small></button>`;}).join('');
+ const td=wd(new Date());
+ $('days').innerHTML=DAYS.map((d,i)=>`<button class="day${i===selDay?' sel':''}${i===td?' now':''}" role="tab" aria-selected="${i===selDay}" data-d="${i}"><b>${d}</b><small>${PLAN[i].join('+')}</small></button>`).join('');
  const ss=session(selDay,S.stage);
- $('sTitle').textContent=(selDay===td?'Сьогодні: ':DAYF[selDay][0].toUpperCase()+DAYF[selDay].slice(1)+': ')+blName(ss.bl);
+ $('sTitle').textContent=dayTitle(selDay);
  document.querySelectorAll('#stage button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===S.stage)));
- if(pick>=ss.items.length)pick=0;
- $('sList').innerHTML=ss.items.map((x,i)=>`<li><button data-i="${i}" class="${i===pick?'on':''}"><span class="tag">${x.e.id.toUpperCase()}</span><span class="nm">${x.e.n}${x.r?` · коло ${x.r}`:''}<small>${x.e.t}</small></span><span class="tm">${mm(exSecs(x.e))}</span></button></li>`).join('');
- showPick(ss.items[pick].e);
-
+ $('sList').innerHTML=ss.items.map((x,i)=>`<li><a class="lrow" href="#day-${selDay}-ex-${i}"><span class="tag">${x.e.id.toUpperCase()}</span><span class="nm">${x.e.n}${x.r?` · коло ${x.r}`:''}<small>${x.e.t}</small></span><span class="tm">≈${mins(x.e)} хв <span class="ar">›</span></span></a></li>`).join('');
 }
 function techHtml(e){return `<div class="pills">${e.tg.map(t=>`<span class="pill">${t}</span>`).join('')}${e.pnf?'<span class="pill c">з PNF</span>':''}</div>
  <p class="dose"><b>Дозування:</b> ${e.dose}</p>
  <h3>Техніка</h3><ol class="steps">${e.st.map(s=>`<li><span>${s}</span></li>`).join('')}</ol>
  <div class="box2"><div class="box"><h3 style="margin:0 0 4px">Головне</h3><p>${e.cue}</p></div><div class="box warn"><h3 style="margin:0 0 4px">Помилки</h3><ul>${e.bad.map(b=>`<li>${b}</li>`).join('')}</ul></div></div>
- <div class="box2"><div class="box"><h3 style="margin:0 0 4px">Легше</h3><p>${e.ez}</p></div><div class="box"><h3 style="margin:0 0 4px">Важче</h3><p>${e.hd}</p></div></div>${e.warn?`<p class="note">${e.warn}</p>`:''}`;}
-function showPick(e){$('tfName').textContent=e.n;const r=()=>{$('tfVid').innerHTML=vblock(e,'tv');bindVm($('tfVid'),r);};r();$('tfTech').innerHTML=techHtml(e);}
-$('days').addEventListener('click',ev=>{const b=ev.target.closest('[data-d]');if(!b)return;selDay=+b.dataset.d;pick=0;renderToday();});
-$('stage').addEventListener('click',ev=>{const b=ev.target.closest('[data-s]');if(!b)return;S.stage=+b.dataset.s;save();renderToday();});
-$('sList').addEventListener('click',ev=>{const b=ev.target.closest('[data-i]');if(!b)return;pick=+b.dataset.i;document.querySelectorAll('#sList button').forEach(x=>x.classList.toggle('on',x===b));showPick(session(selDay,S.stage).items[pick].e);});
-$('startBtn').addEventListener('click',()=>{const ss=session(selDay,S.stage);startPlayer(ss.items,blName(ss.bl));});
+ <div class="box2"><div class="box"><h3 style="margin:0 0 4px">Легше</h3><p>${e.ez}</p></div><div class="box"><h3 style="margin:0 0 4px">Важче</h3><p>${e.hd}</p></div></div>${e.warn?`<p class="note">${e.warn}</p>`:''}`}
+$('days').addEventListener('click',ev=>{const b=ev.target.closest('[data-d]');if(!b)return;selDay=+b.dataset.d;location.hash='day-'+selDay;});
+$('stage').addEventListener('click',ev=>{const b=ev.target.closest('[data-s]');if(!b)return;S.stage=+b.dataset.s;save();renderToday()});
 
-/* ---------- player ---------- */
-let P=null,ac=null,lock=null;
-const beep=(f=880,d=.12)=>{try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.18,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d);}catch(e){}};
-function phases(e){const out=[{l:'Підготовка',s:10,prep:1}];e.ph.forEach((p,i)=>{if(i)out.push({l:'Зміна: '+p[0],s:5,prep:1});out.push({l:p[0],s:p[1]});});return out;}
-function startPlayer(items,title){
- try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();}catch(e){}
- try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>lock=l).catch(()=>{});}catch(e){}
- P={items,title,i:0,j:0,run:true,left:0,end:0,act:0,last:Date.now(),tab:'st',pnf:null};
- P.ph=phases(items[0].e);P.left=P.ph[0].s;P.end=Date.now()+P.left*1000;
- $('player').hidden=false;document.body.style.overflow='hidden';buildPlayer();
+/* ---------- exercise page ---------- */
+function renderEx(d,i){
+ const ss=session(d,S.stage);if(i<0||i>=ss.items.length){location.hash='day-'+d;return;}
+ const x=ss.items[i],e=x.e,pv=ss.items[i-1],nx=ss.items[i+1];
+ const navb=(it,k,cls,lab)=>it?`<a class="navb ${cls}" href="#day-${d}-ex-${k}"><small>${lab}</small><b>${it.e.n}${it.r?` · коло ${it.r}`:''}</b></a>`:'';
+ $('v-ex').innerHTML=`<div class="exhead"><a class="back" href="#day-${d}">← ${dayTitle(d)}</a><span class="pos">Вправа ${i+1} з ${ss.items.length}</span></div>
+  <div class="exgrid"><div class="figcard" id="exVid"></div>
+  <div><span class="tag" style="width:auto;padding:0 10px">${e.id.toUpperCase()} · ${BLK[e.b]}${x.r?' · коло '+x.r:''}</span><h1>${e.n}</h1><p class="note" style="font-size:15px;margin:0">${e.t}</p>
+  <div class="tech" style="padding:6px 0 0">${techHtml(e)}</div></div></div>
+  <nav class="exnav" aria-label="Перехід між вправами">${pv?navb(pv,i-1,'pv','← Попередня'):'<span class="navb off"></span>'}${nx?navb(nx,i+1,'nx','Наступна →'):`<a class="navb nx" href="#day-${d}"><small>Це остання вправа</small><b>До списку дня ✓</b></a>`}</nav>`;
+ const rv=()=>{$('exVid').innerHTML=vblock(e,'ev');bindVm($('exVid'),rv)};rv();
 }
-function buildPlayer(){
- const x=P.items[P.i],e=x.e,nx=P.items[P.i+1];
- $('pTitle').textContent=`${P.title} · ${P.i+1}/${P.items.length}`;
- $('pSegs').innerHTML=P.items.map((_,k)=>`<i class="${k<P.i?'d':k===P.i?'c':''}"></i>`).join('');
- $('pBody').innerHTML=`<div class="pmain"><div class="pfig" id="pvid"></div>
-  <div class="pinfo"><span class="tag" style="width:auto;padding:0 10px">${e.id.toUpperCase()}${x.r?' · коло '+x.r:''}</span><h2 style="margin-top:8px">${e.n}</h2>
-   <p class="next">${e.t}${nx?` · далі: ${nx.e.n}`:' · остання вправа'}</p>
-   <div class="timer"><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="8"/><circle id="pring" cx="50" cy="50" r="44" fill="none" stroke="var(--hot)" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><div class="tx"><b id="ptime">0:00</b></div></div>
-    <div class="phase" id="pphase"></div></div>
-   <div class="ctrls"><button class="ib" id="bPrev" aria-label="Попередня вправа"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h2v14H3zM16 2L6 9l10 7z" fill="currentColor"/></svg></button>
-    <button class="ib main" id="bPlay"></button>
-    <button class="ib" id="bNext" aria-label="Наступна фаза"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M13 2h2v14h-2zM2 2l10 7-10 7z" fill="currentColor"/></svg></button>
-    <button class="ib" id="bPlus">+15 с</button></div>
-   ${e.pnf?`<div class="pnf"><button class="ib" id="bPnf" style="min-height:44px;background:var(--bg)">PNF</button><div class="meter"><i id="pnfM"></i></div><span id="pnfT">Напруга 5 с → видих</span></div>`:''}
-   <div class="ptabs"><button data-t="st">Техніка</button><button data-t="cue">Головне й помилки</button></div>
-   <div id="ptab"></div>
-   </div></div>`;
- const rp=()=>{$('pvid').innerHTML=vblock(e,'pv');bindVm($('pvid'),rp);};rp();
- $('bPrev').onclick=()=>goEx(P.i-1);$('bNext').onclick=nextPhase;$('bPlay').onclick=togglePlay;$('bPlus').onclick=()=>{P.left+=15;P.end+=15000;tick(true);};
- if(e.pnf)$('bPnf').onclick=runPnf;
- document.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>{P.tab=b.dataset.t;tabs();});
- tabs();tick(true);
-}
-function tabs(){const e=P.items[P.i].e;document.querySelectorAll('.ptabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===P.tab)));
- $('ptab').innerHTML=P.tab==='st'?`<ol class="steps">${e.st.map(s=>`<li><span>${s}</span></li>`).join('')}</ol>`:`<div class="box" style="margin-bottom:10px"><h3>Головне</h3><p>${e.cue}</p></div><div class="box warn"><h3>Помилки</h3><ul>${e.bad.map(b=>`<li>${b}</li>`).join('')}</ul></div>`;}
-function togglePlay(){P.run=!P.run;if(P.run){P.end=Date.now()+P.left*1000;try{ac&&ac.resume();}catch(e){}}tick(true);}
-function goEx(i){if(i<0)i=0;if(i>=P.items.length){finish();return;}P.i=i;P.j=0;P.ph=phases(P.items[i].e);P.left=P.ph[0].s;P.end=Date.now()+P.left*1000;buildPlayer();}
-function nextPhase(){P.j++;if(P.j>=P.ph.length){goEx(P.i+1);return;}P.left=P.ph[P.j].s;P.end=Date.now()+P.left*1000;beep(P.ph[P.j].prep?660:990,.2);tick(true);}
-function tick(force){
- if(!P||$('player').hidden)return;const now=Date.now();
- if(P.run){const prev=P.left;P.left=(P.end-now)/1000;if(!P.ph[P.j].prep)P.act+=Math.max(0,Math.min(1,(now-P.last)/1000));
-  const c=Math.ceil(P.left);if(c!==Math.ceil(prev)&&c<=3&&c>0)beep(520,.08);
-  if(P.left<=0){nextPhase();return;}}
- P.last=now;const ph=P.ph[P.j],fr=Math.max(0,P.left/ph.s);
- const t=$('ptime');if(!t)return;t.textContent=mm(P.left);$('pring').setAttribute('stroke-dashoffset',f1(276.5*(1-fr)));
- $('pring').style.stroke=ph.prep?'var(--co)':'var(--hot)';
- const real=P.ph.filter(p=>!p.prep),ri=P.ph.slice(0,P.j+1).filter(p=>!p.prep).length;
- $('pphase').innerHTML=`${ph.l}<small>${ph.prep?'Займіть вихідне положення':`Фаза ${ri} з ${real.length}`}${P.run?'':' · пауза'}</small>`;
- $('bPlay').innerHTML=P.run?'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" fill="currentColor"/></svg>Пауза':'<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg>Старт';
-}
-setInterval(()=>tick(false),200);
-function runPnf(){if(P.pnf)return;let k=0;const m=$('pnfM'),t=$('pnfT');beep(700,.1);
- P.pnf=setInterval(()=>{k++;if(!m||!m.isConnected){clearInterval(P.pnf);P.pnf=null;return;}
-  if(k<=5){m.style.width=(20+k*16)+'%';t.textContent=`Напружуй ${['20','40','60','80','100'][k-1]}% · ${6-k}`;}
-  else if(k===6){beep(980,.25);m.style.width='0%';t.textContent='Видих — глибше';}
-  else if(k>=9){clearInterval(P.pnf);P.pnf=null;t.textContent='Напруга 5 с → видих';}},1000);
- m.style.width='20%';t.textContent='Напружуй · 5';}
-function closePlayer(){if(P&&P.pnf)clearInterval(P.pnf);P=null;$('player').hidden=true;$('dlg').hidden=true;document.body.style.overflow='';try{lock&&lock.release();}catch(e){}lock=null;route();}
-function finish(){
- beep(990,.3);
- const m=Math.max(1,Math.round(P.act/60));
- $('pSegs').innerHTML=P.items.map(()=>'<i class="d"></i>').join('');
- $('pBody').innerHTML=`<div class="fin"><svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="var(--co2)"/><path d="M36 62l16 16 32-36" fill="none" stroke="var(--co)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <h2>Готово!</h2><p class="sub">${P.title} · ${P.items.length} вправ · ${m} хв</p>
-  <p>Зробіть ретест: присід або складка. Відчуваєте різницю?</p><div class="go" style="justify-content:center;margin-top:18px"><button class="btn" id="finClose">Закрити</button></div></div>`;
- $('finClose').onclick=closePlayer;P.run=false;
-}
-$('pClose').onclick=()=>{if(!P)return closePlayer();if($('ptime')===null)return closePlayer();P.run=false;tick(true);
- $('dlgTxt').textContent=`Виконано ${P.i} з ${P.items.length} вправ.`;$('dlg').hidden=false;$('dlgBack').focus();};
-$('dlgQuit').onclick=closePlayer;$('dlgBack').onclick=()=>{$('dlg').hidden=true;togglePlay();};
-document.addEventListener('keydown',ev=>{if(!P||$('player').hidden||!$('dlg').hidden||!$('ptime'))return;
- if(ev.code==='Space'){ev.preventDefault();togglePlay();}else if(ev.key==='ArrowRight')nextPhase();else if(ev.key==='ArrowLeft')goEx(P.i-1);else if(ev.key==='Escape')$('pClose').click();});
+document.addEventListener('keydown',ev=>{if($('v-ex').hidden||ev.target.closest('input,textarea'))return;
+ const m=location.hash.match(/^#day-(\d)-ex-(\d+)$/);if(!m)return;
+ if(ev.key==='ArrowRight'){const n=session(+m[1],S.stage).items.length;if(+m[2]+1<n)location.hash=`day-${m[1]}-ex-${+m[2]+1}`;}
+ else if(ev.key==='ArrowLeft'&&+m[2]>0)location.hash=`day-${m[1]}-ex-${+m[2]-1}`;
+ else if(ev.key==='Escape')location.hash='day-'+m[1];});
 
 /* ---------- file:// notice ---------- */
-if(location.protocol==='file:'){const d=document.createElement('div');d.className='wrap';d.innerHTML='<p class="box warn" style="margin:12px auto 0">Відео YouTube не відтворюються у файлі, відкритому з диска. Розмістіть файл на хостингу (GitHub Pages, Netlify) або запустіть у його папці <code>python3 -m http.server</code> і відкрийте <code>http://localhost:8000</code>.</p>';document.querySelector('main').prepend(d);}
+if(location.protocol==='file:'){const d=document.createElement('div');d.className='wrap';d.innerHTML='<p class="box warn" style="margin:12px auto 0">Відео YouTube не відтворюються у файлі, відкритому з диска. Розмістіть файл на хостингу (GitHub Pages, Netlify) або запустіть у його папці <code>python3 -m http.server</code> і відкрийте <code>http://localhost:8000</code>.</p>';document.querySelector('main').prepend(d)}
 
 /* ---------- routing ---------- */
-function route(){renderToday();}
+function route(){
+ const m=location.hash.match(/^#day-(\d)(?:-ex-(\d+))?$/);
+ if(m)selDay=Math.min(6,+m[1]);
+ const ex=m&&m[2]!==undefined;
+ $('v-today').hidden=ex;$('v-ex').hidden=!ex;
+ if(ex)renderEx(selDay,+m[2]);else{$('v-ex').innerHTML='';renderToday();}
+}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 route();
 
 }
