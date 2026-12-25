@@ -34,7 +34,7 @@ a{color:var(--co)}
 </div></header>
 
 <style>
-.view{padding:clamp(20px,3vw,40px) 0 64px}
+.view{padding-top:clamp(20px,3vw,40px);padding-bottom:64px}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:20px}
 .day{border:1px solid var(--line);background:var(--bg);border-radius:14px;min-height:64px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .day b{font-size:15px}
@@ -76,6 +76,19 @@ a{color:var(--co)}
 .seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.12);color:var(--co)}
 .list{list-style:none;margin:18px 0;padding:0;border-top:1px solid var(--line)}
 .list li{border-bottom:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center}
+.chk{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+.chk::before{content:"";box-sizing:border-box;width:26px;height:26px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;font-weight:800;font-size:15px;line-height:1}
+.chk[aria-pressed=true]::before{content:"✓";background:var(--co);border-color:var(--co);color:var(--bg)}
+.list li.done .nm{color:var(--mute)}
+.prog{margin:16px 0 0;font-size:15px;color:var(--mute)}
+.timer{background:var(--card);border-radius:22px;padding:14px 18px 18px;margin-top:14px}
+.timer .ph{font-weight:600;line-height:1.3}
+.timer .clock{font-size:56px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.timer.prep .clock{color:var(--hot)}
+.timer .go{margin-top:10px}
+.timer .btn.alt,.dn .btn.alt{background:var(--co2)}
+.dn{margin-top:14px}
 .list .lrow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:10px 4px;cursor:pointer;border-radius:10px}
 .list .lrow:hover{background:var(--card)}
 .list .lrow:focus-visible{outline:3px solid var(--co)}
@@ -97,6 +110,7 @@ a{color:var(--co)}
   <div class="seg" id="stage" role="group" aria-label="Етап програми">
     <button data-s="0">Тижні 1–2</button><button data-s="1">Тижні 3–6</button><button data-s="2">Від 7 тижня</button>
   </div>
+  <p class="prog" id="sProg" aria-live="polite"></p>
   <ol class="list" id="sList"></ol>
   <details class="prin" style="margin-top:28px"><summary>Базові принципи — прочитати перед стартом</summary>
     <ol>
@@ -232,12 +246,17 @@ const DAYF=['понеділок','вівторок','середа','четвер
 /* ---------- state ---------- */
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const wd=d=>(d.getDay()+6)%7;
-const fresh=()=>({stage:0,u:0});
+const fresh=()=>({stage:0,u:0,done:{}});
 let S=fresh();
 try{const r=JSON.parse(localStorage.getItem('stretch-v1')||'null');if(r&&typeof r==='object')S=Object.assign(fresh(),r)}catch(e){}
+if(!S.done||typeof S.done!=='object')S.done={};
 const save=()=>{S.u=Date.now();try{localStorage.setItem('stretch-v1',JSON.stringify(S))}catch(e){}
  };
 let selDay=wd(new Date());
+/* done marks: S.done['YYYY-MM-DD'] = ['<plan day>:<exercise>:<round>', ...], dated by the real day they were made */
+const dkey=(d,x)=>`${d}:${x.e.id}:${x.r||1}`;
+const isDone=(d,x)=>(S.done[ymd(new Date())]||[]).includes(dkey(d,x));
+function setDone(d,x,on){const t=ymd(new Date()),k=dkey(d,x),a=(S.done[t]||[]).filter(v=>v!==k);if(on)a.push(k);if(a.length)S.done[t]=a;else delete S.done[t];save();}
 
 /* ---------- video ---------- */
 const VID={a1:[[YT.a,25,90],[YT.f,25,318]],a2:[[YT.a,90,138],[YT.f,318,564]],a3:[[YT.a,169,220],[YT.f,564,751]],a4:[[YT.a,220,268],[YT.f,751,910]],a5:[[YT.a,268,315],[YT.f,910,1014]],
@@ -272,7 +291,8 @@ function renderToday(){
  const ss=session(selDay,S.stage);
  $('sTitle').textContent=dayTitle(selDay);
  document.querySelectorAll('#stage button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===S.stage)));
- $('sList').innerHTML=ss.items.map((x,i)=>`<li><a class="lrow" href="#day-${selDay}-ex-${i}"><span class="tag">${x.e.id.toUpperCase()}</span><span class="nm">${x.e.n}${x.r?` · коло ${x.r}`:''}<small>${x.e.t}</small></span><span class="tm">≈${mins(x.e)} хв <span class="ar">›</span></span></a></li>`).join('');
+ $('sProg').textContent=`Сьогодні зроблено ${ss.items.filter(x=>isDone(selDay,x)).length} з ${ss.items.length}`;
+ $('sList').innerHTML=ss.items.map((x,i)=>`<li${isDone(selDay,x)?' class="done"':''}><button class="chk" data-i="${i}" aria-pressed="${isDone(selDay,x)}" aria-label="Зроблено: ${x.e.n}${x.r?`, коло ${x.r}`:''}"></button><a class="lrow" href="#day-${selDay}-ex-${i}"><span class="tag">${x.e.id.toUpperCase()}</span><span class="nm">${x.e.n}${x.r?` · коло ${x.r}`:''}<small>${x.e.t}</small></span><span class="tm">≈${mins(x.e)} хв <span class="ar">›</span></span></a></li>`).join('');
 }
 function techHtml(e){return `<div class="pills">${e.tg.map(t=>`<span class="pill">${t}</span>`).join('')}${e.pnf?'<span class="pill c">з PNF</span>':''}</div>
  <p class="dose"><b>Дозування:</b> ${e.dose}</p>
@@ -280,7 +300,41 @@ function techHtml(e){return `<div class="pills">${e.tg.map(t=>`<span class="pill
  <div class="box2"><div class="box"><h3 style="margin:0 0 4px">Головне</h3><p>${e.cue}</p></div><div class="box warn"><h3 style="margin:0 0 4px">Помилки</h3><ul>${e.bad.map(b=>`<li>${b}</li>`).join('')}</ul></div></div>
  <div class="box2"><div class="box"><h3 style="margin:0 0 4px">Легше</h3><p>${e.ez}</p></div><div class="box"><h3 style="margin:0 0 4px">Важче</h3><p>${e.hd}</p></div></div>${e.warn?`<p class="note">${e.warn}</p>`:''}`}
 $('days').addEventListener('click',ev=>{const b=ev.target.closest('[data-d]');if(!b)return;selDay=+b.dataset.d;location.hash='day-'+selDay;});
+$('sList').addEventListener('click',ev=>{const b=ev.target.closest('.chk');if(!b)return;const i=+b.dataset.i,x=session(selDay,S.stage).items[i];setDone(selDay,x,!isDone(selDay,x));renderToday();$('sList').querySelector(`.chk[data-i="${i}"]`).focus()});
 $('stage').addEventListener('click',ev=>{const b=ev.target.closest('[data-s]');if(!b)return;S.stage=+b.dataset.s;save();renderToday()});
+
+/* ---------- timer ---------- */
+const PREP=5;
+let T=null,actx=null,wl=null;
+function beep(f,n){try{for(let k=0;k<n;k++){const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+k*.25;o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.2)}}catch(e){}
+ if(navigator.vibrate)navigator.vibrate(n>1?[150,100,150]:150);}
+async function awake(on){try{if(on&&!wl){const l=await navigator.wakeLock.request('screen');if(!T||!T.run){l.release();return}wl=l;l.onrelease=()=>{if(wl===l)wl=null}}else if(!on&&wl){const l=wl;wl=null;l.release()}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T&&T.run)awake(true)});
+function stopTimer(){if(T)clearInterval(T.iv);T=null;awake(false)}
+/* every phase is preceded by a short countdown to get into position */
+function mountTimer(e,onDone){
+ const seq=e.ph.flatMap(([n,s],k)=>[{n,s:PREP,prep:1,k},{n,s,k}]),box=$('exTimer');
+ const t=T={i:0,left:PREP*1000,run:false,used:false,fin:false,iv:0};
+ const draw=()=>{const p=seq[t.i],sec=t.fin?0:Math.ceil((t.used?t.left:seq[1].s*1000)/1000);
+  box.classList.toggle('prep',t.used&&!t.fin&&!!p.prep);
+  box.querySelector('.ph').textContent=t.fin?'Готово, вправу зроблено':(t.used&&p.prep?'Приготуйтеся: ':'')+p.n;
+  box.querySelector('.clock').textContent=ts(sec);
+  box.querySelector('.cnt').textContent=e.ph.length>1?`Фаза ${p.k+1} з ${e.ph.length}`:'';
+  box.querySelector('.tgo').textContent=t.fin?'Ще раз':t.run?'Пауза':t.used?'Продовжити':'Старт';
+  box.querySelector('.tskip').hidden=!t.used||t.fin;box.querySelector('.trst').hidden=!t.used||t.fin;};
+ const halt=()=>{clearInterval(t.iv);t.run=false;awake(false)};
+ const next=over=>{if(t.i===seq.length-1){t.fin=true;halt();beep(880,3);onDone();return}
+  t.i++;t.left=seq[t.i].s*1000-over;t.end=Date.now()+t.left;beep(seq[t.i].prep?520:880,seq[t.i].prep?2:1);};
+ const tick=()=>{t.left=t.end-Date.now();while(!t.fin&&t.left<=0)next(-t.left);draw()};
+ const start=()=>{t.used=t.run=true;t.end=Date.now()+t.left;t.iv=setInterval(tick,200);awake(true);draw()};
+ const reset=()=>{halt();t.i=0;t.left=PREP*1000;t.used=t.fin=false;draw()};
+ box.innerHTML='<div class="figmeta" style="padding:0"><span>Таймер</span><span class="cnt"></span></div><div class="clock" role="timer"></div><div class="ph" aria-live="polite"></div><div class="go"><button class="btn sm tgo"></button><button class="btn sm alt tskip">Далі</button><button class="btn sm alt trst">Спочатку</button></div>';
+ box.querySelector('.tgo').onclick=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
+  if(t.fin)reset();if(t.run){t.left=Math.max(0,t.end-Date.now());halt();draw()}else start()};
+ box.querySelector('.tskip').onclick=()=>{next(0);draw()};
+ box.querySelector('.trst').onclick=reset;
+ draw();
+}
 
 /* ---------- exercise page ---------- */
 function renderEx(d,i){
@@ -288,11 +342,14 @@ function renderEx(d,i){
  const x=ss.items[i],e=x.e,pv=ss.items[i-1],nx=ss.items[i+1];
  const navb=(it,k,cls,lab)=>it?`<a class="navb ${cls}" href="#day-${d}-ex-${k}"><small>${lab}</small><b>${it.e.n}${it.r?` · коло ${it.r}`:''}</b></a>`:'';
  $('v-ex').innerHTML=`<div class="exhead"><a class="back" href="#day-${d}">← ${dayTitle(d)}</a><span class="pos">Вправа ${i+1} з ${ss.items.length}</span></div>
-  <div class="exgrid"><div class="figcard" id="exVid"></div>
+  <div class="exgrid"><div><div class="figcard" id="exVid"></div><div class="timer" id="exTimer"></div><div class="dn"><button class="btn sm" id="exDone"></button></div></div>
   <div><span class="tag" style="width:auto;padding:0 10px">${e.id.toUpperCase()} · ${BLK[e.b]}${x.r?' · коло '+x.r:''}</span><h1>${e.n}</h1><p class="note" style="font-size:15px;margin:0">${e.t}</p>
   <div class="tech" style="padding:6px 0 0">${techHtml(e)}</div></div></div>
   <nav class="exnav" aria-label="Перехід між вправами">${pv?navb(pv,i-1,'pv','← Попередня'):'<span class="navb off"></span>'}${nx?navb(nx,i+1,'nx','Наступна →'):`<a class="navb nx" href="#day-${d}"><small>Це остання вправа</small><b>До списку дня ✓</b></a>`}</nav>`;
  const rv=()=>{$('exVid').innerHTML=vblock(e,'ev');bindVm($('exVid'),rv)};rv();
+ const dn=$('exDone'),dd=()=>{const on=isDone(d,x);dn.setAttribute('aria-pressed',on);dn.classList.toggle('alt',on);dn.textContent=on?'✓ Зроблено':'Позначити зробленим'};
+ dn.onclick=()=>{setDone(d,x,!isDone(d,x));dd()};dd();
+ mountTimer(e,()=>{setDone(d,x,true);dd()});
 }
 document.addEventListener('keydown',ev=>{if($('v-ex').hidden||ev.target.closest('input,textarea'))return;
  const m=location.hash.match(/^#day-(\d)-ex-(\d+)$/);if(!m)return;
@@ -305,6 +362,7 @@ if(location.protocol==='file:'){const d=document.createElement('div');d.classNam
 
 /* ---------- routing ---------- */
 function route(){
+ stopTimer();
  const m=location.hash.match(/^#day-(\d)(?:-ex-(\d+))?$/);
  if(m)selDay=Math.min(6,+m[1]);
  const ex=m&&m[2]!==undefined;
